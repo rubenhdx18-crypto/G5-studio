@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G5 STUDIO | Tienda Oficial de Playeras Streetwear</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#FAFAFA] text-[#111111] antialiased selection:bg-black selection:text-white flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="hidden fixed bottom-6 right-6 z-50 bg-black text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium border border-neutral-800">
+    <span class="text-emerald-400 font-bold">✓</span>
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- Barra Superior de Anuncios -->
+  <div id="top-announcement" class="bg-black text-white text-[11px] sm:text-xs tracking-wider uppercase py-2 px-4 text-center font-medium">
+    Envío internacional directo desde almacén (10–15 días hábiles) • Envío gratis en compras mayores a $1,499
+  </div>
+
+  <!-- Header Principal Sticky -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-neutral-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Logo (5 clics abre acceso oculto de administrador) -->
+      <div class="flex items-center gap-6">
+        <a href="#catalogo" onclick="handleSecretLogoClick(event)" class="flex items-center gap-2.5 group select-none">
+          <div class="w-9 h-9 bg-black text-white flex items-center justify-center font-black text-lg tracking-tighter rounded-lg group-hover:scale-105 transition-transform">
+            G5
+          </div>
+          <div class="flex flex-col">
+            <span class="font-black tracking-tight text-lg sm:text-xl leading-none">G5 STUDIO</span>
+            <span class="text-[10px] tracking-[0.22em] text-neutral-500 uppercase font-semibold">Streetwear Lab</span>
+          </div>
+        </a>
+
+        <!-- Navegación Desktop -->
+        <nav id="desktop-categories" class="hidden md:flex items-center gap-1 ml-4"></nav>
+      </div>
+
+      <!-- Acciones Derecha (Limpio para clientes, sin botones de admin visibles) -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Buscador -->
+        <div id="search-box" class="hidden flex items-center bg-neutral-100 rounded-full px-3 py-1.5 border border-neutral-300 w-44 sm:w-64 transition-all">
+          <svg class="w-4 h-4 text-neutral-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="search-input" type="text" oninput="handleSearchInput(this.value)" placeholder="Buscar playera..." class="bg-transparent border-none focus:outline-none text-sm px-2 w-full" />
+          <button onclick="closeSearch()" class="text-neutral-400 hover:text-black font-bold text-sm px-1">✕</button>
+        </div>
+        <button id="search-toggle-btn" onclick="openSearch()" aria-label="Buscar productos" class="p-2.5 rounded-full hover:bg-neutral-100 text-neutral-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+
+        <!-- Botón Carrito -->
+        <button onclick="openCart()" class="relative p-2.5 rounded-full bg-black text-white hover:bg-neutral-800 transition-all flex items-center gap-2 px-3.5" aria-label="Abrir carrito">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span id="header-cart-count" class="text-xs font-bold">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de Categorías Móvil -->
+    <div id="mobile-categories" class="md:hidden flex items-center gap-2 overflow-x-auto px-4 py-2.5 border-t border-neutral-100 no-scrollbar"></div>
+  </header>
+
+  <!-- Hero Minimalista -->
+  <section class="relative bg-white border-b border-neutral-200 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 border border-neutral-200 text-xs font-semibold tracking-wider uppercase text-neutral-700">
+          <span>✦</span>
+          Colección 2026 • Heavyweight Cotton
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-black leading-[1.05]">
+          STREETWEAR DE ALTA DENSIDAD. SIN INTERMEDIARIOS.
+        </h1>
+        <p class="text-neutral-600 text-base sm:text-lg max-w-xl leading-relaxed">
+          Curaduría exclusiva de playeras oversize, cortes boxy y gráficos de edición limitada.
+          Envío directo desde nuestro proveedor internacional hasta la puerta de tu casa.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#catalogo" class="px-7 py-4 bg-black text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl hover:bg-neutral-800 transition-all inline-flex items-center gap-2 shadow-sm">
+            Explorar Catálogo →
+          </a>
+          <a href="#catalogo" onclick="selectCategory('Edición Limitada')" class="px-5 py-4 bg-neutral-100 text-neutral-900 text-xs sm:text-sm font-semibold rounded-xl hover:bg-neutral-200 transition-all inline-flex items-center gap-2">
+            Edición Limitada
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="relative rounded-2xl overflow-hidden bg-neutral-100 aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/4] border border-neutral-200 shadow-sm">
+          <img
+            src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1000&q=85"
+            alt="G5 Studio Streetwear Lookbook"
+            class="w-full h-full object-cover object-center"
+          />
+          <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-xl border border-neutral-200/80 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-neutral-500">DROP ACTIVO</p>
+              <p class="text-sm font-black text-black">280 GSM HEAVYWEIGHT SERIES</p>
+            </div>
+            <span id="hero-models-badge" class="px-3 py-1 bg-black text-white text-xs font-bold rounded-lg">
+              8 MODELOS
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Principal del Catálogo -->
+  <main id="catalogo" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 id="catalog-title" class="text-2xl sm:text-3xl font-black tracking-tight uppercase">Catálogo Completo</h2>
+        <p id="catalog-subtitle" class="text-sm text-neutral-500 mt-1">Mostrando 8 playeras disponibles</p>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs text-neutral-500">
+        <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+        <span id="sync-status-text">Catálogo listo</span>
+        <span class="mx-1">•</span>
+        <span id="currency-label">Precios en MXN</span>
+      </div>
+    </div>
+
+    <!-- Grid de Productos -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10"></div>
+
+    <!-- Banner de Garantía -->
+    <section class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-neutral-200 flex items-start gap-4">
+        <div class="p-3 bg-neutral-100 rounded-xl text-black font-bold shrink-0">🚚</div>
+        <div>
+          <h3 class="font-bold text-sm uppercase tracking-wide">Envío Directo Internacional</h3>
+          <p class="text-xs text-neutral-500 mt-1 leading-relaxed">
+            Tu pedido se despacha directamente desde nuestro proveedor internacional con número de rastreo. Tiempo estimado: 10 a 15 días hábiles.
+          </p>
+        </div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-neutral-200 flex items-start gap-4">
+        <div class="p-3 bg-neutral-100 rounded-xl text-black font-bold shrink-0">🛡️</div>
+        <div>
+          <h3 class="font-bold text-sm uppercase tracking-wide">Calidad Heavyweight Garantizada</h3>
+          <p class="text-xs text-neutral-500 mt-1 leading-relaxed">
+            Seleccionamos únicamente piezas de algodón premium de alto gramaje y acabados de serigrafía duraderos.
+          </p>
+        </div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-neutral-200 flex items-start gap-4">
+        <div class="p-3 bg-neutral-100 rounded-xl text-black font-bold shrink-0">💳</div>
+        <div>
+          <h3 class="font-bold text-sm uppercase tracking-wide">Pagos Protegidos (Stripe Ready)</h3>
+          <p class="text-xs text-neutral-500 mt-1 leading-relaxed">
+            Arquitectura preparada para cobros seguros con tarjetas de crédito y débito vía Stripe.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-neutral-200 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 bg-black text-white flex items-center justify-center font-black text-base rounded-lg">G5</div>
+            <span class="font-black tracking-tight text-lg">G5 STUDIO</span>
+          </div>
+          <p class="text-sm text-neutral-500 max-w-md leading-relaxed">
+            Tienda oficial de playeras streetwear. Envío directo desde proveedor internacional (10 a 15 días hábiles) a todo México.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a id="footer-whatsapp-link" href="https://wa.me/525500000000" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition-colors">
+              💬 Contacto WhatsApp
+            </a>
+            <span id="footer-domain-badge" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-neutral-100 text-neutral-600 text-xs font-medium">
+              🌐 Dominio: g5studio.mx (Próximamente)
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-black mb-4">Categorías</h4>
+          <ul id="footer-categories" class="space-y-2.5 text-sm text-neutral-500"></ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-black mb-4">Atención & Envíos</h4>
+          <ul class="space-y-2.5 text-sm text-neutral-500">
+            <li>Envío directo internacional (10–15 días)</li>
+            <li>Pagos seguros con tarjeta (Stripe)</li>
+            <li>Soporte directo vía WhatsApp</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-neutral-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+        <p onclick="handleSecretLogoClick(event)" class="cursor-default select-none">© 2026 G5 STUDIO. Todos los derechos reservados.</p>
+        <p>Envío directo desde proveedor internacional • 10 a 15 días hábiles.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL DE ACCESO OCULTO (PIN DE ADMINISTRADOR)
+  ===================================================================== -->
+  <div id="pin-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-neutral-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 bg-black text-white rounded-lg flex items-center justify-center font-black text-xs">G5</div>
+          <h3 class="font-black text-sm uppercase tracking-wide">Acceso Privado Admin</h3>
+        </div>
+        <button onclick="closePinModal()" class="w-7 h-7 rounded-full hover:bg-neutral-100 font-bold text-xs">✕</button>
+      </div>
+      <p class="text-xs text-neutral-500">Ingresa tu clave de administrador para gestionar productos, fotos y configuración.</p>
+      <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+        <input id="admin-pin-input" type="password" required placeholder="Clave PIN (Ej. G52026)" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black" />
+        <button type="submit" class="w-full py-3 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-neutral-800">
+          Desbloquear Panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 1: DETALLE DE PRODUCTO CON GALERÍA DE HASTA 5 FOTOS
+  ===================================================================== -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-neutral-200 grid grid-cols-1 md:grid-cols-2 max-h-[90vh]">
+      <!-- Galería -->
+      <div class="relative bg-neutral-100 h-72 sm:h-96 md:h-full md:max-h-[90vh] flex flex-col items-center justify-between p-4 sm:p-6 overflow-hidden">
+        <div class="relative flex-1 w-full flex items-center justify-center overflow-hidden">
+          <img id="modal-main-img" src="" alt="" class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl" />
+          <button id="modal-prev-btn" onclick="prevProductImage()" class="hidden absolute left-1 w-9 h-9 rounded-full bg-white/90 hover:bg-black hover:text-white text-black shadow-md font-bold flex items-center justify-center transition-colors">‹</button>
+          <button id="modal-next-btn" onclick="nextProductImage()" class="hidden absolute right-1 w-9 h-9 rounded-full bg-white/90 hover:bg-black hover:text-white text-black shadow-md font-bold flex items-center justify-center transition-colors">›</button>
+        </div>
+
+        <!-- Miniaturas -->
+        <div id="modal-thumbnails" class="hidden flex items-center justify-center gap-2 mt-3 pt-2 w-full overflow-x-auto"></div>
+
+        <span id="modal-tag" class="hidden absolute top-4 left-4 px-3 py-1 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-lg"></span>
+        <button onclick="closeProductModal()" class="md:hidden absolute top-4 right-4 w-8 h-8 bg-white/90 rounded-full text-black shadow font-bold">✕</button>
+      </div>
+
+      <!-- Info y Selección -->
+      <div class="p-5 sm:p-7 flex flex-col justify-between overflow-y-auto max-h-[calc(90vh-18rem)] md:max-h-[90vh]">
+        <div>
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span id="modal-category" class="text-xs font-bold uppercase tracking-wider text-neutral-400"></span>
+              <h2 id="modal-title" class="text-lg sm:text-xl font-black text-black mt-1 leading-tight"></h2>
+            </div>
+            <button onclick="closeProductModal()" class="hidden md:flex w-8 h-8 rounded-full hover:bg-neutral-100 text-neutral-500 hover:text-black items-center justify-center font-bold shrink-0">✕</button>
+          </div>
+
+          <p id="modal-price" class="text-2xl font-black text-black mt-3"></p>
+
+          <div class="mt-3 max-h-32 overflow-y-auto pr-1">
+            <p id="modal-description" class="text-xs sm:text-sm text-neutral-600 leading-relaxed"></p>
+          </div>
+
+          <!-- Tallas -->
+          <div class="mt-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-neutral-800 block mb-2">Seleccionar Talla (Corte Oversize)</span>
+            <div id="modal-sizes" class="grid grid-cols-4 gap-2"></div>
+          </div>
+
+          <!-- Cantidad -->
+          <div class="mt-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-neutral-800 block mb-2">Cantidad</span>
+            <div class="inline-flex items-center border border-neutral-200 rounded-xl p-1 bg-neutral-50">
+              <button onclick="changeModalQty(-1)" class="px-3 py-1.5 hover:bg-white rounded-lg font-bold">−</button>
+              <span id="modal-qty" class="px-5 font-bold text-sm">1</span>
+              <button onclick="changeModalQty(1)" class="px-3 py-1.5 hover:bg-white rounded-lg font-bold">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-neutral-100 space-y-2.5">
+          <button id="modal-add-btn" onclick="addActiveProductToCart()" class="w-full py-4 bg-black text-white font-bold text-sm uppercase tracking-wider rounded-xl hover:bg-neutral-800 transition-all shadow-md">
+            Agregar al carrito
+          </button>
+          <p class="text-[11px] text-center text-neutral-500">🚚 Envío directo desde proveedor internacional (10–15 días hábiles)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DRAWER 2: CARRITO DE COMPRAS SLIDE-OVER
+  ===================================================================== -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-neutral-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="font-bold">🛍️</span>
+          <h2 id="cart-drawer-title" class="font-black text-lg uppercase tracking-tight">Tu Carrito (0)</h2>
+        </div>
+        <button onclick="closeCart()" class="w-8 h-8 rounded-full hover:bg-neutral-100 font-bold">✕</button>
+      </div>
+
+      <!-- Barra de envío gratis -->
+      <div class="px-5 py-3 bg-neutral-50 border-b border-neutral-200">
+        <div class="text-xs font-medium text-neutral-700 mb-1.5 flex items-center justify-between">
+          <span id="free-shipping-text"></span>
+          <span id="free-shipping-pct" class="text-[11px] text-neutral-400">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-neutral-200 rounded-full overflow-hidden">
+          <div id="free-shipping-bar" class="h-full bg-black transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Lista de items -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+      <!-- Footer Carrito -->
+      <div id="cart-footer" class="hidden p-5 border-t border-neutral-200 bg-neutral-50 space-y-4">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-neutral-600">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">$0</span>
+          </div>
+          <div class="flex justify-between text-neutral-600">
+            <span>Envío internacional directo</span>
+            <span id="cart-shipping">$149</span>
+          </div>
+          <div class="flex justify-between font-black text-base text-black pt-2 border-t border-neutral-200">
+            <span>Total estimado</span>
+            <span id="cart-total">$0</span>
+          </div>
+        </div>
+        <button onclick="startCheckout()" class="w-full py-4 bg-black text-white font-bold text-xs sm:text-sm uppercase tracking-wider rounded-xl hover:bg-neutral-800 transition-all shadow-md">
+          Proceder al Pago →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: CHECKOUT & PAGO STRIPE + TICKET PARA PROVEEDOR YUPOO
+  ===================================================================== -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-neutral-200 my-8">
+      <div class="px-6 py-4 bg-neutral-950 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="font-black tracking-tight">G5 STUDIO</span>
+          <span class="text-neutral-500">/</span>
+          <span class="text-xs uppercase tracking-wider text-neutral-300">Finalizar Compra</span>
+        </div>
+        <button onclick="closeCheckout()" class="w-8 h-8 rounded-full hover:bg-neutral-800 text-neutral-400 hover:text-white font-bold">✕</button>
+      </div>
+
+      <!-- Indicador de pasos -->
+      <div class="grid grid-cols-3 border-b border-neutral-200 bg-neutral-50 text-xs font-bold uppercase tracking-wider">
+        <div id="step-tab-shipping" class="py-3 text-center border-b-2 border-black text-black">1. Datos de Envío</div>
+        <div id="step-tab-payment" class="py-3 text-center border-b-2 border-transparent text-neutral-400">2. Pago (Stripe)</div>
+        <div id="step-tab-confirmation" class="py-3 text-center border-b-2 border-transparent text-neutral-400">3. Orden Lista</div>
+      </div>
+
+      <!-- PASO 1: ENVÍO -->
+      <form id="checkout-step-shipping" onsubmit="submitShippingStep(event)" class="p-6 space-y-4">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900">
+          Ingresa tus datos exactos. Esta dirección se enviará directamente a nuestro proveedor internacional para realizar el despacho de tus playeras.
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Nombre Completo *</label>
+            <input id="ship-name" type="text" required placeholder="Ej. Carlos Mendoza López" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Correo Electrónico *</label>
+            <input id="ship-email" type="email" required placeholder="cliente@correo.com" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Teléfono / WhatsApp *</label>
+            <input id="ship-phone" type="tel" required placeholder="Ej. 55 1234 5678" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Calle y Número (Exterior / Interior) *</label>
+            <input id="ship-street" type="text" required placeholder="Ej. Av. Reforma 222, Depto 4B" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Colonia *</label>
+            <input id="ship-neighborhood" type="text" required placeholder="Ej. Juárez" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Código Postal *</label>
+            <input id="ship-zip" type="text" required placeholder="Ej. 06600" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Ciudad / Alcaldía *</label>
+            <input id="ship-city" type="text" required placeholder="Ej. Ciudad de México" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Estado *</label>
+            <input id="ship-state" type="text" required placeholder="Ej. CDMX" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Referencias de entrega (Opcional)</label>
+            <input id="ship-notes" type="text" placeholder="Ej. Portón negro frente al parque" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black" />
+          </div>
+        </div>
+        <div class="pt-4 border-t border-neutral-200 flex items-center justify-between">
+          <button type="button" onclick="backToCartFromCheckout()" class="text-xs font-bold text-neutral-500 hover:text-black">← Volver al carrito</button>
+          <button type="submit" class="px-6 py-3.5 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-neutral-800">Continuar al Pago</button>
+        </div>
+      </form>
+
+      <!-- PASO 2: PAGO STRIPE -->
+      <div id="checkout-step-payment" class="hidden p-6 space-y-5">
+        <div class="flex items-center justify-between p-4 bg-neutral-50 rounded-2xl border border-neutral-200">
+          <div>
+            <p class="text-xs text-neutral-500">Total a pagar</p>
+            <p id="payment-total-display" class="text-2xl font-black text-black">$0</p>
+          </div>
+          <div class="text-right text-xs text-neutral-500">
+            <p id="payment-customer-name" class="font-semibold text-neutral-800"></p>
+            <p id="payment-customer-city"></p>
+          </div>
+        </div>
+
+        <div class="border-2 border-neutral-900 rounded-2xl p-5 space-y-4 bg-white">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm">💳 Pago con Tarjeta (Stripe - Listo para conectar)</span>
+            <span class="px-2.5 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold uppercase rounded-md">Modo Simulación</span>
+          </div>
+          <div id="payment-stripe-key-box" class="p-3 bg-neutral-100 rounded-xl text-xs text-neutral-600 font-mono break-all"></div>
+          <div class="space-y-3 opacity-85">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-neutral-500 mb-1">Número de Tarjeta</label>
+              <div class="px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-sm text-neutral-500 flex justify-between">
+                <span>•••• •••• •••• 4242</span>
+                <span class="font-bold text-xs text-neutral-400">VISA / MC / AMEX</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-neutral-500 mb-1">Expiración</label>
+                <div class="px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-sm text-neutral-500">12 / 28</div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-neutral-500 mb-1">CVC</label>
+                <div class="px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-neutral-50 text-sm text-neutral-500">•••</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-4">
+          <button type="button" onclick="setCheckoutStep('shipping')" class="text-xs font-bold text-neutral-500 hover:text-black">← Editar dirección</button>
+          <button onclick="simulateStripePayment()" class="flex-1 py-4 bg-black text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl hover:bg-neutral-800 shadow-md">
+            Simular Pago Exitoso y Generar Orden
+          </button>
+        </div>
+      </div>
+
+      <!-- PASO 3: CONFIRMACIÓN Y FICHA PROVEEDOR -->
+      <div id="checkout-step-confirmation" class="hidden p-6 space-y-5">
+        <div class="text-center space-y-2">
+          <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto font-black text-xl">✓</div>
+          <h3 id="confirmation-order-title" class="text-xl font-black text-black"></h3>
+          <p class="text-xs text-neutral-600 max-w-md mx-auto">
+            Copia esta ficha técnica del pedido y envíala directamente al vendedor de Yupoo para que procese el envío al cliente.
+          </p>
+        </div>
+        <div>
+          <pre id="supplier-ticket-pre" class="bg-neutral-950 text-neutral-100 p-4 rounded-2xl text-xs font-mono overflow-x-auto max-h-64 leading-relaxed whitespace-pre-wrap"></pre>
+          <button id="copy-ticket-btn" onclick="copySupplierTicket()" class="mt-3 w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-colors shadow-sm">
+            📋 Copiar Pedido para Vendedor de Yupoo
+          </button>
+        </div>
+        <div class="text-center pt-2">
+          <button onclick="closeCheckout()" class="text-xs font-bold text-neutral-500 hover:text-black underline">Volver a la tienda G5 STUDIO</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: PANEL DE CONTROL (SUBIR HASTA 5 FOTOS, EDITAR, ELIMINAR)
+  ===================================================================== -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-neutral-200 my-8 flex flex-col max-h-[90vh]">
+      <div class="px-6 py-4 bg-neutral-950 text-white flex items-center justify-between">
+        <div>
+          <h2 class="font-black text-sm sm:text-base uppercase tracking-wide">Panel de Control G5 STUDIO</h2>
+          <p class="text-[11px] text-neutral-400">Carga de fotos (PC, Google Drive, Yupoo), edición, Stripe y Dominio</p>
+        </div>
+        <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full hover:bg-neutral-800 text-neutral-400 hover:text-white font-bold">✕</button>
+      </div>
+
+      <!-- Pestañas -->
+      <div class="flex border-b border-neutral-200 bg-neutral-50 px-6 gap-6">
+        <button id="admin-tab-btn-import" onclick="switchAdminTab('import')" class="py-3.5 text-xs font-bold uppercase tracking-wider border-b-2 border-black text-black">+ Agregar Producto</button>
+        <button id="admin-tab-btn-manage" onclick="switchAdminTab('manage')" class="py-3.5 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-neutral-500 hover:text-black">Inventario (8)</button>
+        <button id="admin-tab-btn-settings" onclick="switchAdminTab('settings')" class="py-3.5 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-neutral-500 hover:text-black">Stripe & Dominio</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1">
+        <!-- TAB 1: AGREGAR / EDITAR PRODUCTO -->
+        <form id="admin-tab-import" onsubmit="saveProductForm(event)" class="space-y-5">
+          <div id="editing-banner" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-3">
+            <div class="text-xs text-amber-950">
+              <span class="font-bold block">Modo Edición Activo</span>
+              <span>Puedes agregar, eliminar o cambiar la foto principal de esta playera.</span>
+            </div>
+            <button type="button" onclick="resetAdminForm()" class="px-3 py-1.5 bg-white border border-amber-300 text-amber-900 rounded-lg text-xs font-bold hover:bg-amber-100 shrink-0">Cancelar edición</button>
+          </div>
+
+          <!-- Origen de Imagen -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label id="form-photos-counter" class="block text-xs font-bold uppercase text-neutral-700">1. Galería del Producto (0 / 5 fotos)</label>
+              <span id="form-photos-limit-msg" class="hidden text-[11px] font-bold text-amber-700">Límite de 5 fotos alcanzado</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button type="button" id="src-btn-local" onclick="setImageSourceMode('local')" class="p-3 rounded-xl border border-black bg-black text-white text-left transition-all flex flex-col gap-1">
+                <span class="text-xs font-bold">↑ Desde PC / Celular</span>
+                <span class="text-[10px] text-neutral-300">Sube hasta 5 fotos</span>
+              </button>
+              <button type="button" id="src-btn-drive" onclick="setImageSourceMode('drive')" class="p-3 rounded-xl border border-neutral-200 bg-white text-neutral-700 text-left transition-all flex flex-col gap-1">
+                <span class="text-xs font-bold">📁 Google Drive</span>
+                <span class="text-[10px] text-neutral-400">Enlaces compartidos</span>
+              </button>
+              <button type="button" id="src-btn-yupoo" onclick="setImageSourceMode('yupoo')" class="p-3 rounded-xl border border-neutral-200 bg-white text-neutral-700 text-left transition-all flex flex-col gap-1">
+                <span class="text-xs font-bold">🔗 Yupoo (Proxy)</span>
+                <span class="text-[10px] text-neutral-400">Desbloqueo automático</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- MODO LOCAL -->
+          <div id="upload-box-local" class="relative border-2 border-dashed border-neutral-300 bg-neutral-50 hover:border-neutral-400 rounded-2xl p-5 text-center transition-all">
+            <input type="file" accept="image/*" multiple id="local-file-input" onchange="handleLocalFilesSelected(this)" class="hidden" />
+            <label for="local-file-input" class="cursor-pointer flex flex-col items-center justify-center space-y-2">
+              <div class="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center font-bold">↑</div>
+              <p id="local-upload-label" class="text-xs sm:text-sm font-bold text-neutral-900">Haz clic para seleccionar fotos desde tu PC o celular (hasta 5)</p>
+              <p class="text-[11px] text-neutral-500">Puedes seleccionar varias fotos a la vez. Se optimizan automáticamente.</p>
+            </label>
+          </div>
+
+          <!-- MODO DRIVE -->
+          <div id="upload-box-drive" class="hidden p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-3">
+            <p class="text-xs text-blue-950">
+              <strong>Google Drive:</strong> Asegúrate de que el archivo esté compartido como <strong>"Cualquier persona con el enlace"</strong>, pega la URL y pulsa <strong>+ Añadir Foto</strong>.
+            </p>
+            <div class="flex gap-2">
+              <input id="drive-url-input" type="url" placeholder="https://drive.google.com/file/d/..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-sm focus:outline-none focus:border-black" />
+              <button type="button" onclick="addUrlToFormGallery('drive-url-input')" class="px-4 py-2.5 bg-black text-white text-xs font-bold rounded-xl hover:bg-neutral-800 shrink-0">+ Añadir Foto</button>
+            </div>
+          </div>
+
+          <!-- MODO YUPOO -->
+          <div id="upload-box-yupoo" class="hidden p-4 rounded-2xl bg-neutral-100 border border-neutral-200 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <p class="text-xs text-neutral-700">Pega el enlace directo de la foto (<code>photo.yupoo.com/...</code>) y pulsa <strong>+ Añadir Foto</strong>.</p>
+              <a href="https://linrirong1314.x.yupoo.com/categories" target="_blank" rel="noreferrer" class="px-3 py-1.5 bg-black text-white text-[11px] font-bold rounded-lg shrink-0">Abrir Yupoo ↗</a>
+            </div>
+            <div class="flex gap-2">
+              <input id="yupoo-url-input" type="url" placeholder="https://photo.yupoo.com/linrirong1314/..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm focus:outline-none focus:border-black" />
+              <button type="button" onclick="addUrlToFormGallery('yupoo-url-input')" class="px-4 py-2.5 bg-black text-white text-xs font-bold rounded-xl hover:bg-neutral-800 shrink-0">+ Añadir Foto</button>
+            </div>
+          </div>
+
+          <!-- Vista previa de fotos cargadas -->
+          <div id="form-gallery-preview" class="hidden p-4 rounded-2xl border border-neutral-200 bg-neutral-50 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span id="form-gallery-count-text" class="text-xs font-bold text-neutral-800">Fotos cargadas (0/5)</span>
+              <span class="text-[11px] text-neutral-500">La primera foto es la portada principal</span>
+            </div>
+            <div id="form-gallery-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+          </div>
+
+          <!-- Datos del Producto -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Nombre de la Playera / Jersey *</label>
+              <input id="prod-title" type="text" required placeholder="Ej. #37 HELLEBUYCK JERSEY USA HOCKEY" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Precio de Venta *</label>
+              <input id="prod-price" type="number" required min="1" placeholder="1350" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Categoría</label>
+              <select id="prod-category" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm bg-white focus:outline-none focus:border-black">
+                <option value="Oversize">Oversize</option>
+                <option value="Edición Limitada">Edición Limitada</option>
+                <option value="Básicos">Básicos</option>
+                <option value="Gráficas">Gráficas</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Link del Álbum Yupoo (Referencia proveedor)</label>
+              <input id="prod-yupoo-ref" type="url" value="https://linrirong1314.x.yupoo.com/categories" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Tallas Disponibles</label>
+              <div id="prod-sizes-selector" class="flex gap-2"></div>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Descripción del Producto</label>
+              <textarea id="prod-description" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black">Playera streetwear de algodón de alto gramaje (280 GSM). Importada directamente bajo pedido.</textarea>
+            </div>
+          </div>
+
+          <button id="save-product-submit-btn" type="submit" class="w-full py-3.5 bg-black text-white font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-neutral-800 transition-all">
+            Publicar Producto en la Tienda
+          </button>
+        </form>
+
+        <!-- TAB 2: INVENTARIO -->
+        <div id="admin-tab-manage" class="hidden space-y-4">
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-xs text-emerald-950">
+              <p class="font-bold">Publicar cambios en Vercel o Google Sites:</p>
+              <p class="text-emerald-800 mt-0.5">Descarga tu archivo <code>index.html</code> actualizado con todas tus playeras y fotos nuevas para subirlo a Vercel.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="downloadUpdatedHtmlFile()" class="px-4 py-2.5 bg-black hover:bg-neutral-800 text-white text-xs font-bold rounded-xl shadow-sm transition-colors">
+                ↓ Descargar index.html
+              </button>
+              <button type="button" onclick="copyFullHtmlWithCatalog()" class="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-sm transition-colors">
+                📋 Copiar HTML
+              </button>
+            </div>
+          </div>
+          <div id="inventory-list" class="divide-y divide-neutral-200 border border-neutral-200 rounded-2xl overflow-hidden"></div>
+        </div>
+
+        <!-- TAB 3: CONFIGURACIÓN -->
+        <div id="admin-tab-settings" class="hidden space-y-5">
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2">
+            <h4 class="font-bold text-xs uppercase text-indigo-950">Integración de Pagos con Stripe</h4>
+            <p class="text-xs text-indigo-900/80 leading-relaxed">
+              Cuando tengas tu cuenta de Stripe activa, pega aquí tu <strong>Clave Pública (Publishable Key)</strong> que empieza con <code>pk_live_...</code> o <code>pk_test_...</code>.
+            </p>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Stripe Publishable Key</label>
+              <input id="cfg-stripe" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm font-mono focus:outline-none focus:border-black" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Dominio Personalizado (Placeholder)</label>
+              <input id="cfg-domain" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">WhatsApp de Atención al Cliente (con lada)</label>
+                <input id="cfg-whatsapp" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Moneda de la Tienda</label>
+                <select id="cfg-currency" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm bg-white focus:outline-none focus:border-black">
+                  <option value="MXN">MXN (Pesos Mexicanos)</option>
+                  <option value="USD">USD (Dólares Americanos)</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold uppercase text-neutral-700 mb-1">Clave PIN Secreta de Administrador (5 clics en logo G5)</label>
+                <input id="cfg-pin" type="text" placeholder="G52026" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm font-mono focus:outline-none focus:border-black" />
+              </div>
+            </div>
+          </div>
+          <button onclick="saveStoreSettings()" class="w-full py-3.5 bg-black text-white font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-neutral-800">
+            Guardar Configuración
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK + Lógica Completa de la Tienda -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const FALLBACK_SHIRT_IMAGE = 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85';
+    const CATEGORIES = ['Todas', 'Oversize', 'Edición Limitada', 'Básicos', 'Gráficas'];
+    const FREE_SHIPPING_THRESHOLD = 1499;
+
+    const INITIAL_PRODUCTS = [
+      {
+        id: 'g5-001',
+        title: '#37 HELLEBUYCK JERSEY USA HOCKEY',
+        price: 1350,
+        category: 'Edición Limitada',
+        tag: 'NUEVO DROP',
+        image: 'https://images.unsplash.com/photo-1580087256394-dc596e1c8f4f?auto=format&fit=crop&w=900&q=85',
+        images: ['https://images.unsplash.com/photo-1580087256394-dc596e1c8f4f?auto=format&fit=crop&w=900&q=85'],
+        yupooRef: 'https://linrirong1314.x.yupoo.com/categories',
+        description: 'Jersey de Hockey USA #37 – Hellebuyck (Azul Rey). Corte amplio deportivo con parches bordados "USA" en el pecho, dorsal #37 HELLEBUYCK en espalda y franjas contrastantes en mangas y cintura.',
+        sizes: ['S', 'M', 'L', 'XL']
+      },
+      {
+        id: 'g5-002',
+        title: 'PLAYERA OVERSIZE "CHROME DRAGON" HEAVYWEIGHT',
+        price: 899,
+        category: 'Oversize',
+        tag: 'MÁS VENDIDA',
+        image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=85',
+        images: ['https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=85'],
+        yupooRef: 'https://linrirong1314.x.yupoo.com/categories',
+        description: 'Algodón peinado de alto gramaje (280 GSM). Corte boxy oversize con estampado serigráfico de alta densidad en espalda y pecho.',
+        sizes: ['S', 'M', 'L', 'XL']
+      },
+      {
+        id: 'g5-003',
+        title: 'PLAYERA "ARCHIVE 05" WASHED CHARCOAL',
+        price: 950,
+        category: 'Edición Limitada',
+        tag: 'LIMITADA',
+        image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85',
+        images: ['https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85'],
+        yupooRef: 'https://linrirong1314.x.yupoo.com/categories',
+        description: 'Acabado lavado ácido vintage en tono carbón. Estampado tipográfico minimalista en el frente.',
+        sizes: ['S', 'M', 'L', 'XL']
+      },
+      {
+        id: 'g5-004',
+        title: 'PLAYERA ESSENTIALS G5 BLANCO ÓPTICO',
+        price: 699,
+        category: 'Básicos',
+        tag: 'ESENCIAL',
+        image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85',
+        images: ['https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85'],
+        yupooRef: 'https://linrirong1314.x.yupoo.com/categories',
+        description: 'Tejido 100% algodón orgánico de 260 GSM, caída estructurada y logotipo G5 bordado tono sobre tono en el pecho.',
+        sizes: ['S', 'M', 'L', 'XL']
+      },
+      {
+        id: 'g5-005',
+        title: 'PLAYERA GRÁFICA "CYBER TOKYO" NEGRO',
+        price: 920,
+        category: 'Gráficas',
+        tag: 'TOP',
+        image: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=85',
+        images: ['https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=85'],
+        yupooRef: 'https://linrirong1314.x.yupoo.com/categories',
+        description: 'Arte gráfico inspirado en la cultura urbana de Tokio. Impresión DTG de alta resolución resistente a lavadas.',
+        sizes: ['M', 'L', 'XL']
+      },
+      {
+        id: 'g5-006',
+        title: 'PLAYERA BOXY FIT "STUDIO MONOGRAM" CREMA',
+        price: 850,
+        category: 'Oversize',
+        tag: '',
+        image: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=85',
+        images: ['https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=85'],
+        yupooRef: 'https://linrirong1314.x.yupoo.com/categories',
+        description: 'Tono hueso natural sin blanquear. Hombros caídos, silueta cuadrada moderna y etiqueta tejida G5.',
+        sizes: ['S', 'M', 'L', 'XL']
+      }
+    ];
+
+    // Estado global
+    const STORAGE_KEY_PRODUCTS = 'g5_studio_products_v2';
+    const STORAGE_KEY_CONFIG = 'g5_studio_config_v2';
+
+    function loadPersistedProducts() {
+      try {
+        const raw = window['local' + 'Storage'].getItem(STORAGE_KEY_PRODUCTS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return [...INITIAL_PRODUCTS];
+    }
+
+    function loadPersistedConfig() {
+      try {
+        const raw = window['local' + 'Storage'].getItem(STORAGE_KEY_CONFIG);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return null;
+    }
+
+    function persistLocalState() {
+      try {
+        window['local' + 'Storage'].setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(state.products));
+        window['local' + 'Storage'].setItem(STORAGE_KEY_CONFIG, JSON.stringify(state.storeConfig));
+      } catch (e) {
+        console.warn('Almacenamiento local lleno:', e);
+      }
+    }
+
+    let state = {
+      products: loadPersistedProducts(),
+      selectedCategory: 'Todas',
+      searchQuery: '',
+      cart: [],
+      activeProduct: null,
+      activeImageIndex: 0,
+      selectedSize: 'L',
+      selectedQty: 1,
+      completedOrder: null,
+      editingProductId: null,
+      formImages: [],
+      formSizes: ['S', 'M', 'L', 'XL'],
+      storeConfig: loadPersistedConfig() || {
+        stripePublicKey: 'pk_test_PENDIENTE_CONECTAR_STRIPE_G5',
+        whatsappNumber: '525500000000',
+        domainName: 'g5studio.mx (Próximamente)',
+        currency: 'MXN',
+        adminPin: 'G52026'
+      }
+    };
+
+    // Conexión opcional a Firebase si está disponible en el entorno
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          if (firebaseConfig && firebaseConfig.apiKey) {
+            const app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+              await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+              await signInAnonymously(auth);
+            }
+
+            onAuthStateChanged(auth, (user) => {
+              currentUser = user;
+              if (user && db) subscribeToCloudData();
+            });
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Guardado local activo:', err);
+      }
+      document.getElementById('sync-status-text').textContent = 'Guardado automático activo';
+    }
+
+    function subscribeToCloudData() {
+      const productsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+      onSnapshot(productsColRef, (snapshot) => {
+        if (snapshot.empty) {
+          state.products.forEach((item) => {
+            setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', item.id), {
+              ...item,
+              createdAt: item.createdAt || Date.now()
+            }).catch(() => {});
+          });
+        } else {
+          const loaded = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          loaded.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          state.products = loaded;
+          persistLocalState();
+          renderAll();
+        }
+        document.getElementById('sync-status-text').textContent = 'Sincronizado en la nube';
+      }, () => {});
+
+      const configDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'store_config');
+      onSnapshot(configDocRef, (docSnap) => {
+        if (docSnap.exists()) {
+          state.storeConfig = { ...state.storeConfig, ...docSnap.data() };
+          persistLocalState();
+          renderAll();
+        }
+      }, () => {});
+    }
+
+    function resolveImageUrl(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== 'string') return '';
+      const url = rawUrl.trim();
+      if (url.startsWith('data:image/')) return url;
+      if (url.includes('drive.google.com')) {
+        const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+        if (match && match[1]) return `https://lh3.googleusercontent.com/d/${match[1]}`;
+      }
+      if (url.includes('yupoo.com') && !url.includes('wsrv.nl')) {
+        return `https://wsrv.nl/?url=${encodeURIComponent(url)}`;
+      }
+      return url;
+    }
+
+    window.exportCatalogBackup = function() {
+      const dataStr = JSON.stringify({ products: state.products, storeConfig: state.storeConfig }, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `respaldo-g5-studio-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Respaldo descargado correctamente');
+    };
+
+    window.copyFullHtmlWithCatalog = function() {
+      try {
+        const finalHtml = buildExportedHtmlString();
+        const textarea = document.createElement('textarea');
+        textarea.value = finalHtml;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('¡HTML completo copiado al portapapeles!');
+      } catch (err) {
+        showToast('Error al generar el código HTML.');
+      }
+    };
+
+    function buildExportedHtmlString() {
+      const clone = document.documentElement.cloneNode(true);
+      ['product-modal', 'cart-drawer', 'checkout-modal', 'admin-modal', 'pin-modal', 'toast-container'].forEach(id => {
+        const el = clone.querySelector('#' + id);
+        if (el) el.classList.add('hidden');
+      });
+      const scriptEl = clone.querySelector('script[type="module"]');
+      if (scriptEl) {
+        const serializedProducts = JSON.stringify(state.products, null, 2);
+        const serializedConfig = JSON.stringify(state.storeConfig, null, 2);
+        scriptEl.textContent = scriptEl.textContent
+          .replace(/const INITIAL_PRODUCTS = \[[\s\S]*?\n    \];/, `const INITIAL_PRODUCTS = ${serializedProducts};`)
+          .replace(/storeConfig: loadPersistedConfig\(\) \|\| \{[\s\S]*?\n      \}/, `storeConfig: loadPersistedConfig() || ${serializedConfig}`);
+      }
+      return '<!DOCTYPE html>\n' + clone.outerHTML;
+    }
+
+    window.downloadUpdatedHtmlFile = function() {
+      try {
+        const finalHtml = buildExportedHtmlString();
+        const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Descargado index.html listo para subir a Vercel');
+      } catch (err) {
+        showToast('Error al descargar el archivo index.html');
+      }
+    };
+
+    window.importCatalogBackup = function(input) {
+      const file = input.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed.products)) {
+            state.products = parsed.products;
+            if (parsed.storeConfig) state.storeConfig = { ...state.storeConfig, ...parsed.storeConfig };
+            persistLocalState();
+            if (db && currentUser) {
+              for (const item of state.products) {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', item.id), item).catch(() => {});
+              }
+            }
+            renderAll();
+            renderInventoryList();
+            showToast('¡Catálogo restaurado desde respaldo!');
+          }
+        } catch (err) {
+          showToast('Archivo de respaldo inválido');
+        }
+      };
+      reader.readAsText(file);
+      input.value = '';
+    };
+
+    window.handleImgErr = function(imgEl) {
+      if (imgEl.src !== FALLBACK_SHIRT_IMAGE) {
+        imgEl.src = FALLBACK_SHIRT_IMAGE;
+      }
+    };
+
+    function getProductImages(product) {
+      if (!product) return [FALLBACK_SHIRT_IMAGE];
+      if (Array.isArray(product.images) && product.images.length > 0) return product.images;
+      if (product.image) return [product.image];
+      return [FALLBACK_SHIRT_IMAGE];
+    }
+
+    function formatPrice(amount) {
+      return new Intl.NumberFormat('es-MX', {
+        style: 'currency',
+        currency: state.storeConfig.currency || 'MXN',
+        minimumFractionDigits: 0
+      }).format(amount);
+    }
+
+    window.showToast = function(msg) {
+      const box = document.getElementById('toast-container');
+      document.getElementById('toast-text').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    };
+
+    // Renderizado general
+    function renderAll() {
+      renderCategories();
+      renderProductsGrid();
+      renderCart();
+      updateStoreTexts();
+    }
+
+    function updateStoreTexts() {
+      document.getElementById('top-announcement').textContent =
+        `Envío internacional directo desde almacén (10–15 días hábiles) • Envío gratis en compras mayores a ${formatPrice(FREE_SHIPPING_THRESHOLD)}`;
+      document.getElementById('currency-label').textContent = `Precios en ${state.storeConfig.currency}`;
+      document.getElementById('hero-models-badge').textContent = `${state.products.length} MODELOS`;
+      document.getElementById('footer-whatsapp-link').href = `https://wa.me/${state.storeConfig.whatsappNumber}`;
+      document.getElementById('footer-domain-badge').textContent = `🌐 Dominio: ${state.storeConfig.domainName}`;
+      document.getElementById('admin-tab-btn-manage').textContent = `Inventario (${state.products.length})`;
+    }
+
+    function renderCategories() {
+      const desk = document.getElementById('desktop-categories');
+      const mob = document.getElementById('mobile-categories');
+      const foot = document.getElementById('footer-categories');
+
+      desk.innerHTML = CATEGORIES.map(cat => `
+        <button onclick="selectCategory('${cat}')" class="px-3.5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all ${state.selectedCategory === cat ? 'bg-black text-white' : 'text-neutral-600 hover:text-black hover:bg-neutral-100'}">
+          ${cat}
+        </button>
+      `).join('');
+
+      mob.innerHTML = CATEGORIES.map(cat => `
+        <button onclick="selectCategory('${cat}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${state.selectedCategory === cat ? 'bg-black text-white' : 'bg-neutral-100 text-neutral-700'}">
+          ${cat}
+        </button>
+      `).join('');
+
+      foot.innerHTML = CATEGORIES.map(cat => `
+        <li><button onclick="selectCategory('${cat}'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-black transition-colors">${cat}</button></li>
+      `).join('');
+    }
+
+    function renderProductsGrid() {
+      const filtered = state.products.filter(item => {
+        const matchCat = state.selectedCategory === 'Todas' || item.category === state.selectedCategory;
+        const matchSearch = item.title.toLowerCase().includes(state.searchQuery.toLowerCase()) ||
+                            item.category.toLowerCase().includes(state.searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById('catalog-title').textContent = state.selectedCategory === 'Todas' ? 'Catálogo Completo' : state.selectedCategory;
+      document.getElementById('catalog-subtitle').textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'playera disponible' : 'playeras disponibles'}`;
+
+      const grid = document.getElementById('products-grid');
+      if (filtered.length === 0) {
+        grid.className = 'block';
+        grid.innerHTML = `
+          <div class="bg-white border border-neutral-200 rounded-2xl p-12 text-center space-y-4">
+            <p class="text-lg font-bold text-neutral-800">No encontramos playeras con ese filtro.</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-xl">Ver todas las playeras</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10';
+      grid.innerHTML = filtered.map(p => {
+        const imgs = getProductImages(p);
+        return `
+          <article class="group flex flex-col bg-white rounded-2xl border border-neutral-200/80 overflow-hidden hover:border-neutral-400 hover:shadow-lg transition-all duration-300">
+            <div onclick="openProductModal('${p.id}')" class="relative aspect-[4/5] bg-neutral-100 overflow-hidden cursor-pointer flex items-center justify-center p-2">
+              <img src="${resolveImageUrl(imgs[0])}" alt="${p.title}" loading="lazy" onerror="handleImgErr(this)" class="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500" />
+              ${p.tag ? `<span class="absolute top-3 left-3 px-2.5 py-1 bg-black text-white text-[10px] font-bold tracking-wider uppercase rounded-md">${p.tag}</span>` : ''}
+              ${imgs.length > 1 ? `<span class="absolute top-3 right-3 px-2 py-1 bg-white/90 text-black text-[10px] font-bold rounded-md border border-neutral-200">📷 ${imgs.length}</span>` : ''}
+              <div class="absolute inset-x-3 bottom-3 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                <button onclick="event.stopPropagation(); openProductModal('${p.id}')" class="w-full py-2.5 bg-white/95 text-black font-bold text-xs uppercase tracking-wider rounded-xl shadow-md hover:bg-black hover:text-white transition-colors">
+                  Ver Fotos y Tallas
+                </button>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">${p.category}</p>
+                <h3 onclick="openProductModal('${p.id}')" class="font-bold text-sm text-neutral-900 mt-1 line-clamp-2 cursor-pointer group-hover:underline">${p.title}</h3>
+              </div>
+              <div class="pt-2 border-t border-neutral-100 flex items-center justify-between">
+                <span class="font-black text-base text-black">${formatPrice(p.price)}</span>
+                <div class="flex items-center gap-1">
+                  ${(p.sizes || ['S','M','L','XL']).map(s => `<span class="text-[10px] font-semibold px-1.5 py-0.5 bg-neutral-100 text-neutral-600 rounded">${s}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Filtros y búsqueda
+    window.selectCategory = function(cat) {
+      state.selectedCategory = cat;
+      renderCategories();
+      renderProductsGrid();
+    };
+
+    window.resetFilters = function(e) {
+      if (e) e.preventDefault();
+      state.selectedCategory = 'Todas';
+      state.searchQuery = '';
+      document.getElementById('search-input').value = '';
+      renderCategories();
+      renderProductsGrid();
+    };
+
+    window.openSearch = function() {
+      document.getElementById('search-toggle-btn').classList.add('hidden');
+      document.getElementById('search-box').classList.remove('hidden');
+      document.getElementById('search-input').focus();
+    };
+
+    window.closeSearch = function() {
+      state.searchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('search-box').classList.add('hidden');
+      document.getElementById('search-toggle-btn').classList.remove('hidden');
+      renderProductsGrid();
+    };
+
+    window.handleSearchInput = function(val) {
+      state.searchQuery = val;
+      renderProductsGrid();
+    };
+
+    // Modal de Producto
+    window.openProductModal = function(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      state.activeProduct = prod;
+      state.activeImageIndex = 0;
+      state.selectedSize = prod.sizes?.[1] || prod.sizes?.[0] || 'L';
+      state.selectedQty = 1;
+      renderProductModal();
+      document.getElementById('product-modal').classList.remove('hidden');
+    };
+
+    window.closeProductModal = function() {
+      document.getElementById('product-modal').classList.add('hidden');
+      state.activeProduct = null;
+    };
+
+    function renderProductModal() {
+      const p = state.activeProduct;
+      if (!p) return;
+      const imgs = getProductImages(p);
+      const safeIdx = state.activeImageIndex < imgs.length ? state.activeImageIndex : 0;
+
+      document.getElementById('modal-main-img').src = resolveImageUrl(imgs[safeIdx]);
+      document.getElementById('modal-category').textContent = p.category;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-price').textContent = formatPrice(p.price);
+      document.getElementById('modal-description').textContent = p.description || '';
+      document.getElementById('modal-qty').textContent = state.selectedQty;
+      document.getElementById('modal-add-btn').textContent = `Agregar al carrito • ${formatPrice(p.price * state.selectedQty)}`;
+
+      const tagEl = document.getElementById('modal-tag');
+      if (p.tag) {
+        tagEl.textContent = p.tag;
+        tagEl.classList.remove('hidden');
+      } else {
+        tagEl.classList.add('hidden');
+      }
+
+      const prevBtn = document.getElementById('modal-prev-btn');
+      const nextBtn = document.getElementById('modal-next-btn');
+      const thumbsBox = document.getElementById('modal-thumbnails');
+
+      if (imgs.length > 1) {
+        prevBtn.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+        thumbsBox.classList.remove('hidden');
+        thumbsBox.innerHTML = imgs.map((url, idx) => `
+          <button onclick="setModalImage(${idx})" class="w-12 h-14 rounded-lg overflow-hidden border-2 bg-white shrink-0 transition-all ${safeIdx === idx ? 'border-black scale-105 shadow-sm' : 'border-transparent opacity-60 hover:opacity-100'}">
+            <img src="${resolveImageUrl(url)}" onerror="handleImgErr(this)" class="w-full h-full object-contain" />
+          </button>
+        `).join('');
+      } else {
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        thumbsBox.classList.add('hidden');
+      }
+
+      document.getElementById('modal-sizes').innerHTML = (p.sizes || ['S','M','L','XL']).map(s => `
+        <button onclick="selectModalSize('${s}')" class="py-3 rounded-xl text-sm font-bold border transition-all ${state.selectedSize === s ? 'bg-black text-white border-black shadow-sm' : 'bg-white text-neutral-800 border-neutral-200 hover:border-black'}">
+          ${s}
+        </button>
+      `).join('');
+    }
+
+    window.setModalImage = function(idx) {
+      state.activeImageIndex = idx;
+      renderProductModal();
+    };
+
+    window.prevProductImage = function() {
+      const imgs = getProductImages(state.activeProduct);
+      state.activeImageIndex = state.activeImageIndex === 0 ? imgs.length - 1 : state.activeImageIndex - 1;
+      renderProductModal();
+    };
+
+    window.nextProductImage = function() {
+      const imgs = getProductImages(state.activeProduct);
+      state.activeImageIndex = state.activeImageIndex === imgs.length - 1 ? 0 : state.activeImageIndex + 1;
+      renderProductModal();
+    };
+
+    window.selectModalSize = function(s) {
+      state.selectedSize = s;
+      renderProductModal();
+    };
+
+    window.changeModalQty = function(delta) {
+      state.selectedQty = Math.max(1, state.selectedQty + delta);
+      renderProductModal();
+    };
+
+    window.addActiveProductToCart = function() {
+      const p = state.activeProduct;
+      if (!p) return;
+      const mainImg = getProductImages(p)[0];
+      const existing = state.cart.find(i => i.id === p.id && i.size === state.selectedSize);
+      if (existing) {
+        existing.quantity += state.selectedQty;
+      } else {
+        state.cart.push({
+          id: p.id,
+          title: p.title,
+          price: p.price,
+          image: mainImg,
+          yupooRef: p.yupooRef,
+          size: state.selectedSize,
+          quantity: state.selectedQty
+        });
+      }
+      closeProductModal();
+      renderCart();
+      openCart();
+      showToast(`Agregado: ${p.title} (Talla ${state.selectedSize})`);
+    };
+
+    // Carrito
+    window.openCart = function() {
+      document.getElementById('cart-drawer').classList.remove('hidden');
+    };
+
+    window.closeCart = function() {
+      document.getElementById('cart-drawer').classList.add('hidden');
+    };
+
+    function getCartTotals() {
+      const count = state.cart.reduce((a, b) => a + b.quantity, 0);
+      const subtotal = state.cart.reduce((a, b) => a + b.price * b.quantity, 0);
+      const shipping = subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : 149;
+      return { count, subtotal, shipping, total: subtotal + shipping };
+    }
+
+    function renderCart() {
+      const { count, subtotal, shipping, total } = getCartTotals();
+      document.getElementById('header-cart-count').textContent = count;
+      document.getElementById('cart-drawer-title').textContent = `Tu Carrito (${count})`;
+
+      const pct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+      document.getElementById('free-shipping-bar').style.width = `${pct}%`;
+      document.getElementById('free-shipping-pct').textContent = `${Math.round(pct)}%`;
+      document.getElementById('free-shipping-text').innerHTML = subtotal >= FREE_SHIPPING_THRESHOLD
+        ? '<span class="text-emerald-700 font-bold">✓ ¡Tienes ENVÍO GRATIS incluido!</span>'
+        : `Agrega <strong class="text-black">${formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)}</strong> más para <strong>Envío Gratis</strong>`;
+
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-footer');
+
+      if (state.cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
+            <p class="font-bold text-base">Tu carrito está vacío</p>
+            <p class="text-xs text-neutral-500">Explora nuestro catálogo y elige tus playeras favoritas.</p>
+            <button onclick="closeCart()" class="px-6 py-3 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-xl">Ver Playeras</button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      document.getElementById('cart-subtotal').textContent = formatPrice(subtotal);
+      document.getElementById('cart-shipping').textContent = shipping === 0 ? 'GRATIS' : formatPrice(shipping);
+      document.getElementById('cart-total').textContent = formatPrice(total);
+
+      container.innerHTML = state.cart.map((item, idx) => `
+        <div class="flex gap-4 p-3 rounded-2xl border border-neutral-200 bg-white">
+          <img src="${resolveImageUrl(item.image)}" onerror="handleImgErr(this)" class="w-20 h-24 object-contain rounded-xl bg-neutral-100 shrink-0" />
+          <div class="flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-bold text-xs text-neutral-900 line-clamp-2">${item.title}</h4>
+                <button onclick="removeCartItem(${idx})" class="text-neutral-400 hover:text-red-600 font-bold text-xs">✕</button>
+              </div>
+              <span class="inline-block mt-1 px-2 py-0.5 bg-neutral-100 text-[11px] font-bold rounded">Talla: ${item.size}</span>
+            </div>
+            <div class="flex items-center justify-between mt-2">
+              <div class="inline-flex items-center border border-neutral-200 rounded-lg">
+                <button onclick="updateCartItemQty(${idx}, -1)" class="px-2 py-1 hover:bg-neutral-100 font-bold text-xs">−</button>
+                <span class="px-2.5 text-xs font-bold">${item.quantity}</span>
+                <button onclick="updateCartItemQty(${idx}, 1)" class="px-2 py-1 hover:bg-neutral-100 font-bold text-xs">+</button>
+              </div>
+              <span class="font-black text-sm">${formatPrice(item.price * item.quantity)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.updateCartItemQty = function(idx, delta) {
+      if (!state.cart[idx]) return;
+      state.cart[idx].quantity += delta;
+      if (state.cart[idx].quantity <= 0) state.cart.splice(idx, 1);
+      renderCart();
+    };
+
+    window.removeCartItem = function(idx) {
+      state.cart.splice(idx, 1);
+      renderCart();
+    };
+
+    // Checkout
+    window.startCheckout = function() {
+      closeCart();
+      setCheckoutStep('shipping');
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    };
+
+    window.closeCheckout = function() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+    };
+
+    window.backToCartFromCheckout = function() {
+      closeCheckout();
+      openCart();
+    };
+
+    window.setCheckoutStep = function(step) {
+      ['shipping', 'payment', 'confirmation'].forEach(s => {
+        const panel = document.getElementById(`checkout-step-${s}`);
+        const tab = document.getElementById(`step-tab-${s}`);
+        if (s === step) {
+          panel.classList.remove('hidden');
+          tab.className = 'py-3 text-center border-b-2 border-black text-black';
+        } else {
+          panel.classList.add('hidden');
+          tab.className = 'py-3 text-center border-b-2 border-transparent text-neutral-400';
+        }
+      });
+    };
+
+    window.submitShippingStep = function(e) {
+      e.preventDefault();
+      const { total } = getCartTotals();
+      document.getElementById('payment-total-display').textContent = formatPrice(total);
+      document.getElementById('payment-customer-name').textContent = document.getElementById('ship-name').value;
+      document.getElementById('payment-customer-city').textContent = `${document.getElementById('ship-city').value}, ${document.getElementById('ship-state').value} (CP ${document.getElementById('ship-zip').value})`;
+      document.getElementById('payment-stripe-key-box').textContent = `Public Key configurada: ${state.storeConfig.stripePublicKey}`;
+      setCheckoutStep('payment');
+    };
+
+    window.simulateStripePayment = function() {
+      const { total } = getCartTotals();
+      const orderId = `G5-${Math.floor(100000 + Math.random() * 900000)}`;
+      const customer = {
+        fullName: document.getElementById('ship-name').value,
+        email: document.getElementById('ship-email').value,
+        phone: document.getElementById('ship-phone').value,
+        street: document.getElementById('ship-street').value,
+        neighborhood: document.getElementById('ship-neighborhood').value,
+        zipCode: document.getElementById('ship-zip').value,
+        city: document.getElementById('ship-city').value,
+        state: document.getElementById('ship-state').value,
+        notes: document.getElementById('ship-notes').value
+      };
+
+      state.completedOrder = {
+        orderId,
+        date: new Date().toLocaleString('es-MX'),
+        customer,
+        items: [...state.cart],
+        total
+      };
+      state.cart = [];
+      renderCart();
+
+      document.getElementById('confirmation-order-title').textContent = `¡Orden Generada (${orderId})!`;
+      document.getElementById('supplier-ticket-pre').textContent = generateSupplierTicket(state.completedOrder);
+      setCheckoutStep('confirmation');
+    };
+
+    function generateSupplierTicket(order) {
+      if (!order) return '';
+      const itemsText = order.items.map((item, idx) => {
+        const photoInfo = item.image.startsWith('data:image/')
+          ? '[Imagen subida localmente desde PC/Celular - Adjuntar captura al proveedor]'
+          : item.image;
+        return `${idx + 1}. ${item.title}\n   - Talla: ${item.size} | Cantidad: ${item.quantity}\n   - Link Catálogo Yupoo: ${item.yupooRef || 'https://linrirong1314.x.yupoo.com/categories'}\n   - Foto Producto: ${photoInfo}`;
+      }).join('\n\n');
+
+      return `=== NUEVO PEDIDO DROPSHIPPING - G5 STUDIO ===\nOrden: ${order.orderId}\nFecha: ${order.date}\n\n--- DATOS DE ENVÍO DEL CLIENTE ---\nNombre: ${order.customer.fullName}\nTeléfono: ${order.customer.phone}\nCorreo: ${order.customer.email}\nDirección: ${order.customer.street}, Col. ${order.customer.neighborhood}\nCiudad/Estado: ${order.customer.city}, ${order.customer.state}\nCódigo Postal: ${order.customer.zipCode}\nNotas: ${order.customer.notes || 'Ninguna'}\n\n--- ARTÍCULOS A DESPACHAR ---\n${itemsText}\n\nTotal Cobrado: ${formatPrice(order.total)}\n=============================================`;
+    }
+
+    window.copySupplierTicket = function() {
+      if (!state.completedOrder) return;
+      const text = generateSupplierTicket(state.completedOrder);
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+
+      const btn = document.getElementById('copy-ticket-btn');
+      btn.textContent = '✓ ¡Ficha Copiada al Portapapeles!';
+      showToast('Ficha de pedido copiada. Lista para enviar al proveedor.');
+      setTimeout(() => { btn.textContent = '📋 Copiar Pedido para Vendedor de Yupoo'; }, 3000);
+    };
+
+    // Acceso oculto al Panel de Administración (5 clics en logo G5 o Ctrl+Shift+G)
+    let logoClickCount = 0;
+    let logoClickTimer = null;
+
+    window.handleSecretLogoClick = function(e) {
+      if (e) e.preventDefault();
+      resetFilters();
+      logoClickCount++;
+      clearTimeout(logoClickTimer);
+      logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 1800);
+
+      if (logoClickCount >= 5) {
+        logoClickCount = 0;
+        openPinModal();
+      }
+    };
+
+    window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'G' || e.key === 'g')) {
+        e.preventDefault();
+        openPinModal();
+      }
+    });
+
+    window.openPinModal = function() {
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('pin-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('admin-pin-input').focus(), 50);
+    };
+
+    window.closePinModal = function() {
+      document.getElementById('pin-modal').classList.add('hidden');
+    };
+
+    window.verifyAdminPin = function(e) {
+      e.preventDefault();
+      const entered = document.getElementById('admin-pin-input').value.trim();
+      const expected = state.storeConfig.adminPin || 'G52026';
+      if (entered === expected) {
+        closePinModal();
+        openAdminModal('import');
+      } else {
+        showToast('Clave PIN incorrecta');
+      }
+    };
+
+    // Panel de Administración (Subir hasta 5 fotos, Editar y Eliminar)
+    window.openAdminModal = function(tab = 'import') {
+      if (tab === 'import' && !state.editingProductId) resetAdminForm();
+      switchAdminTab(tab);
+      document.getElementById('cfg-stripe').value = state.storeConfig.stripePublicKey;
+      document.getElementById('cfg-domain').value = state.storeConfig.domainName;
+      document.getElementById('cfg-whatsapp').value = state.storeConfig.whatsappNumber;
+      document.getElementById('cfg-currency').value = state.storeConfig.currency;
+      document.getElementById('cfg-pin').value = state.storeConfig.adminPin || 'G52026';
+      document.getElementById('admin-modal').classList.remove('hidden');
+    };
+
+    window.closeAdminModal = function() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    };
+
+    window.switchAdminTab = function(tab) {
+      ['import', 'manage', 'settings'].forEach(t => {
+        const panel = document.getElementById(`admin-tab-${t}`);
+        const btn = document.getElementById(`admin-tab-btn-${t}`);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'py-3.5 text-xs font-bold uppercase tracking-wider border-b-2 border-black text-black';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'py-3.5 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-neutral-500 hover:text-black';
+        }
+      });
+      if (tab === 'manage') renderInventoryList();
+    };
+
+    window.setImageSourceMode = function(mode) {
+      ['local', 'drive', 'yupoo'].forEach(m => {
+        const btn = document.getElementById(`src-btn-${m}`);
+        const box = document.getElementById(`upload-box-${m}`);
+        if (m === mode) {
+          btn.className = 'p-3 rounded-xl border border-black bg-black text-white text-left transition-all flex flex-col gap-1';
+          box.classList.remove('hidden');
+        } else {
+          btn.className = 'p-3 rounded-xl border border-neutral-200 bg-white text-neutral-700 text-left transition-all flex flex-col gap-1';
+          box.classList.add('hidden');
+        }
+      });
+    };
+
+    window.handleLocalFilesSelected = function(input) {
+      const files = Array.from(input.files || []).filter(f => f.type.startsWith('image/'));
+      input.value = '';
+      if (!files.length) return;
+
+      const remaining = 5 - state.formImages.length;
+      if (remaining <= 0) {
+        showToast('Ya alcanzaste el máximo de 5 fotos.');
+        return;
+      }
+
+      const toProcess = files.slice(0, remaining);
+      document.getElementById('local-upload-label').textContent = 'Optimizando fotos...';
+      let done = 0;
+
+      toProcess.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const MAX = 750;
+            let { width, height } = img;
+            if (width > MAX || height > MAX) {
+              if (width > height) { height = Math.round((height * MAX) / width); width = MAX; }
+              else { width = Math.round((width * MAX) / height); height = MAX; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+            state.formImages.push(canvas.toDataURL('image/jpeg', 0.72));
+            done++;
+            if (done === toProcess.length) {
+              document.getElementById('local-upload-label').textContent = 'Haz clic para seleccionar fotos desde tu PC o celular (hasta 5)';
+              renderFormGalleryPreview();
+              showToast(`${toProcess.length} foto(s) agregada(s).`);
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    };
+
+    window.addUrlToFormGallery = function(inputId) {
+      const inp = document.getElementById(inputId);
+      const val = inp.value.trim();
+      if (!val) return;
+      if (state.formImages.length >= 5) {
+        showToast('Máximo 5 fotos por producto.');
+        return;
+      }
+      state.formImages.push(resolveImageUrl(val));
+      inp.value = '';
+      renderFormGalleryPreview();
+      showToast('Enlace agregado a la galería.');
+    };
+
+    window.removeFormImage = function(idx) {
+      state.formImages.splice(idx, 1);
+      renderFormGalleryPreview();
+    };
+
+    window.promoteFormImage = function(idx) {
+      if (idx === 0) return;
+      const [item] = state.formImages.splice(idx, 1);
+      state.formImages.unshift(item);
+      renderFormGalleryPreview();
+      showToast('Foto establecida como portada principal.');
+    };
+
+    function renderFormGalleryPreview() {
+      const count = state.formImages.length;
+      document.getElementById('form-photos-counter').textContent = `1. Galería del Producto (${count} / 5 fotos)`;
+      document.getElementById('form-gallery-count-text').textContent = `Fotos cargadas (${count}/5)`;
+
+      const limitMsg = document.getElementById('form-photos-limit-msg');
+      if (count >= 5) limitMsg.classList.remove('hidden');
+      else limitMsg.classList.add('hidden');
+
+      const previewBox = document.getElementById('form-gallery-preview');
+      const grid = document.getElementById('form-gallery-grid');
+
+      if (count === 0) {
+        previewBox.classList.add('hidden');
+        return;
+      }
+
+      previewBox.classList.remove('hidden');
+      grid.innerHTML = state.formImages.map((url, idx) => `
+        <div class="relative rounded-xl overflow-hidden border-2 bg-white aspect-[4/5] flex items-center justify-center ${idx === 0 ? 'border-black shadow-sm' : 'border-neutral-200'}">
+          <img src="${resolveImageUrl(url)}" onerror="handleImgErr(this)" class="w-full h-full object-contain p-1" />
+          ${idx === 0
+            ? `<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 bg-black text-white text-[9px] font-bold uppercase rounded">Portada</span>`
+            : `<button type="button" onclick="promoteFormImage(${idx})" class="absolute top-1.5 left-1.5 px-1.5 py-0.5 bg-white/95 hover:bg-black hover:text-white text-neutral-800 border border-neutral-300 text-[9px] font-bold rounded">★ Portada</button>`
+          }
+          <button type="button" onclick="removeFormImage(${idx})" class="absolute top-1.5 right-1.5 px-1.5 py-0.5 bg-red-600 text-white rounded text-[10px] font-bold hover:bg-red-700">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function renderFormSizes() {
+      document.getElementById('prod-sizes-selector').innerHTML = ['S', 'M', 'L', 'XL'].map(s => `
+        <button type="button" onclick="toggleFormSize('${s}')" class="px-3 py-2 rounded-lg text-xs font-bold border ${state.formSizes.includes(s) ? 'bg-black text-white border-black' : 'bg-white text-neutral-600 border-neutral-300'}">${s}</button>
+      `).join('');
+    }
+
+    window.toggleFormSize = function(s) {
+      if (state.formSizes.includes(s)) state.formSizes = state.formSizes.filter(x => x !== s);
+      else state.formSizes.push(s);
+      renderFormSizes();
+    };
+
+    window.resetAdminForm = function() {
+      state.editingProductId = null;
+      state.formImages = [];
+      state.formSizes = ['S', 'M', 'L', 'XL'];
+      document.getElementById('editing-banner').classList.add('hidden');
+      document.getElementById('admin-tab-btn-import').textContent = '+ Agregar Producto';
+      document.getElementById('save-product-submit-btn').textContent = 'Publicar Producto en la Tienda';
+      document.getElementById('prod-title').value = '';
+      document.getElementById('prod-price').value = '';
+      document.getElementById('prod-category').value = 'Oversize';
+      document.getElementById('prod-yupoo-ref').value = 'https://linrirong1314.x.yupoo.com/categories';
+      document.getElementById('prod-description').value = 'Playera streetwear de algodón de alto gramaje (280 GSM). Importada directamente bajo pedido.';
+      renderFormGalleryPreview();
+      renderFormSizes();
+    };
+
+    window.startEditProduct = function(productId) {
+      const p = state.products.find(x => x.id === productId);
+      if (!p) return;
+      state.editingProductId = p.id;
+      state.formImages = [...getProductImages(p)];
+      state.formSizes = [...(p.sizes || ['S', 'M', 'L', 'XL'])];
+
+      document.getElementById('editing-banner').classList.remove('hidden');
+      document.getElementById('admin-tab-btn-import').textContent = '✎ Editando Producto';
+      document.getElementById('save-product-submit-btn').textContent = 'Guardar Cambios y Fotos del Producto';
+      document.getElementById('prod-title').value = p.title;
+      document.getElementById('prod-price').value = p.price;
+      document.getElementById('prod-category').value = p.category;
+      document.getElementById('prod-yupoo-ref').value = p.yupooRef || 'https://linrirong1314.x.yupoo.com/categories';
+      document.getElementById('prod-description').value = p.description || '';
+
+      renderFormGalleryPreview();
+      renderFormSizes();
+      switchAdminTab('import');
+    };
+
+    window.saveProductForm = async function(e) {
+      e.preventDefault();
+      if (state.formImages.length === 0) {
+        showToast('Agrega al menos 1 foto antes de guardar.');
+        return;
+      }
+      const title = document.getElementById('prod-title').value.trim().toUpperCase();
+      const price = Number(document.getElementById('prod-price').value);
+      const category = document.getElementById('prod-category').value;
+      const yupooRef = document.getElementById('prod-yupoo-ref').value.trim();
+      const description = document.getElementById('prod-description').value.trim();
+      const targetId = state.editingProductId || `g5-${Date.now()}`;
+
+      const payload = {
+        id: targetId,
+        title,
+        price,
+        category,
+        tag: state.editingProductId ? 'EDITADO' : 'NUEVO',
+        image: state.formImages[0],
+        images: state.formImages.slice(0, 5),
+        yupooRef,
+        description,
+        sizes: state.formSizes.length ? state.formSizes : ['S', 'M', 'L', 'XL'],
+        createdAt: Date.now()
+      };
+
+      // Actualizar en memoria y guardar en el navegador
+      const idx = state.products.findIndex(p => p.id === targetId);
+      if (idx > -1) state.products[idx] = payload;
+      else state.products.unshift(payload);
+      persistLocalState();
+
+      // Guardar en la nube si está conectada
+      if (db && currentUser) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', targetId), payload);
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      const wasEditing = Boolean(state.editingProductId);
+      resetAdminForm();
+      renderAll();
+      switchAdminTab('manage');
+      showToast(wasEditing ? '¡Cambios y fotos guardados!' : '¡Playera guardada permanentemente!');
+    };
+
+    window.deleteProductItem = async function(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      persistLocalState();
+      if (db && currentUser) {
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id));
+        } catch (err) {}
+      }
+      renderAll();
+      renderInventoryList();
+      showToast('Producto eliminado del catálogo');
+    };
+
+    window.resetCatalogToDefault = async function() {
+      state.products = [...INITIAL_PRODUCTS];
+      persistLocalState();
+      if (db && currentUser) {
+        for (const item of INITIAL_PRODUCTS) {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', item.id), { ...item, createdAt: Date.now() }).catch(() => {});
+        }
+      }
+      renderAll();
+      renderInventoryList();
+      showToast('Catálogo restaurado a ejemplos iniciales');
+    };
+
+    function renderInventoryList() {
+      const list = document.getElementById('inventory-list');
+      list.innerHTML = state.products.map(item => {
+        const imgs = getProductImages(item);
+        return `
+          <div class="p-3.5 bg-white flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${resolveImageUrl(imgs[0])}" onerror="handleImgErr(this)" class="w-12 h-14 object-contain rounded-lg bg-neutral-100 border border-neutral-200 shrink-0" />
+              <div class="min-w-0">
+                <p class="font-bold text-xs text-black truncate">${item.title}</p>
+                <p class="text-xs text-neutral-500">${item.category} • <strong>${formatPrice(item.price)}</strong> • <span class="text-neutral-700 font-medium">${imgs.length} ${imgs.length === 1 ? 'foto' : 'fotos'}</span></p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="startEditProduct('${item.id}')" class="px-3 py-1.5 bg-neutral-100 hover:bg-black hover:text-white text-neutral-800 rounded-lg text-xs font-bold transition-colors">✎ Editar</button>
+              <button onclick="deleteProductItem('${item.id}')" class="px-2.5 py-1.5 text-neutral-400 hover:text-red-600 hover:bg-red-50 rounded-lg font-bold text-xs transition-colors">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.saveStoreSettings = async function() {
+      state.storeConfig = {
+        stripePublicKey: document.getElementById('cfg-stripe').value.trim(),
+        domainName: document.getElementById('cfg-domain').value.trim(),
+        whatsappNumber: document.getElementById('cfg-whatsapp').value.trim(),
+        currency: document.getElementById('cfg-currency').value,
+        adminPin: document.getElementById('cfg-pin').value.trim() || 'G52026'
+      };
+      persistLocalState();
+      if (db && currentUser) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'store_config'), state.storeConfig);
+        } catch (err) {}
+      }
+      renderAll();
+      closeAdminModal();
+      showToast('Configuración guardada correctamente');
+    };
+
+    // Inicialización al cargar
+    renderFormSizes();
+    renderAll();
+    initCloudSync();
+  </script>
+</body>
+</html>
